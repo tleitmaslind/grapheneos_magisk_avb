@@ -56,7 +56,13 @@ export CPU_ABI=arm64-v8a
 cp $SCRIPT_DIR/../assets/boot_patch.sh $SCRIPT_DIR/
 cp $SCRIPT_DIR/../assets/util_functions.sh $SCRIPT_DIR/
 cp $SCRIPT_DIR/../lib/arm64-v8a/libmagiskinit.so $SCRIPT_DIR/magiskinit
-cp $SCRIPT_DIR/../lib/arm64-v8a/libmagisk64.so $SCRIPT_DIR/magisk64
+# Updated boot_patch.sh (at least v28.0) uses magisk and init-ld
+if [ -f $SCRIPT_DIR/../lib/arm64-v8a/libmagisk64.so ]; then 
+    cp $SCRIPT_DIR/../lib/arm64-v8a/libmagisk64.so $SCRIPT_DIR/magisk64
+else
+    cp $SCRIPT_DIR/../lib/arm64-v8a/libmagisk.so $SCRIPT_DIR/magisk
+    cp $SCRIPT_DIR/../lib/arm64-v8a/libinit-ld.so $SCRIPT_DIR/init-ld
+fi
 cp $SCRIPT_DIR/../lib/x86/libmagiskboot.so $SCRIPT_DIR/magiskboot
 cp $SCRIPT_DIR/../assets/stub.apk $SCRIPT_DIR/
 

@@ -67,6 +67,16 @@ It is possible to root/unroot a device that has a locked bootloader using rooted
 
 Tested with `flame` using Magisk v26.0 and v26.1, GrapheneOS TP1A.221005.002.B2.2023041100 and TP1A.221005.002.B2.2023030400.
 
+## Change log
+
+- v1.01 2024-10-22
+    - Update for Magisk v28.0 (allow copy `libmagisk.so` and `libinit-ld.so` 
+      if `libmagisk64` doesn't exit)
+
+- v1.0 2023-11-22
+    - First release, tested with Magisk v26.1
+
+
 ### Appendix
 
 Example of the `avbtool` command to sign a boot image:
